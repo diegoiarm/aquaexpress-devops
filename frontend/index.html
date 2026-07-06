@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>AquaExpress &#128167; Aguas a Domicilio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --aqua-900: #063b4a;
+      --aqua-700: #0d7c94;
+      --aqua-500: #14b8c6;
+      --aqua-300: #67e8f9;
+      --aqua-050: #ecfeff;
+      --ink: #0f2833;
+      --muted: #5b7683;
+      --line: #cfe9ee;
+      --ok: #0f9d58;
+      --err: #d93636;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 100% -50px, var(--aqua-300), transparent),
+        linear-gradient(180deg, var(--aqua-050), #ffffff 60%);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(120deg, var(--aqua-900), var(--aqua-700));
+      color: #fff;
+      padding: 28px 20px;
+      box-shadow: 0 8px 24px rgba(6, 59, 74, 0.25);
+    }
+    .brand {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand .logo {
+      font-size: 2.2rem;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      width: 58px; height: 58px;
+      display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 1.7rem; letter-spacing: 0.5px; }
+    .brand p { margin: 2px 0 0; opacity: 0.85; font-size: 0.9rem; }
+
+    .layout {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(13, 124, 148, 0.08);
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      color: var(--aqua-900);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card h2::before {
+      content: "";
+      width: 6px; height: 20px;
+      background: var(--aqua-500);
+      border-radius: 4px;
+    }
+
+    /* Formulario en tarjeta lateral */
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--aqua-050);
+      font-size: 0.95rem;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--aqua-500);
+      box-shadow: 0 0 0 3px rgba(20, 184, 198, 0.2);
+      background: #fff;
+    }
+
+    .btn-row { display: flex; gap: 10px; margin-top: 6px; }
+    button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--aqua-500);
+      color: #fff;
+      transition: transform .05s, filter .15s;
+    }
+    button:hover { filter: brightness(1.05); }
+    button:active { transform: translateY(1px); }
+    button.secondary { background: #e2edf0; color: var(--aqua-900); }
+    button.ghost {
+      background: transparent;
+      color: var(--aqua-700);
+      border: 1px solid var(--aqua-500);
+    }
+    button.danger { background: var(--err); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    /* Tabla estilo tarjeta */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    thead th {
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--line);
+    }
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid #eef6f8;
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: var(--aqua-050); }
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--aqua-700);
+    }
+    .precio { font-weight: 600; color: var(--aqua-900); white-space: nowrap; }
+    .btn-editar, .btn-eliminar {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      margin-right: 6px;
+    }
+    .btn-editar { background: var(--aqua-700); }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    .status.ok { display: block; color: var(--ok); background: #eafaf1; }
+    .status.error { display: block; color: var(--err); background: #fdecec; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">&#128167;</span>
+      <div>
+        <h1>AquaExpress</h1>
+        <p>Agua pura a la puerta de tu casa &mdash; panel de administración</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Columna lateral: formulario -->
+    <aside class="card">
+      <h2 id="formTitle">Nuevo producto</h2>
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Ej: Bidón Agua Purificada 20L" />
+      </div>
+      <div class="field">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" rows="3" placeholder="Ej: Agua purificada, retornable"></textarea>
+      </div>
+      <div class="field">
+        <label for="precio">Precio</label>
+        <input type="number" id="precio" step="0.01" min="0" placeholder="Ej: 3990" />
+      </div>
+      <div class="field">
+        <label for="stock">Stock</label>
+        <input type="number" id="stock" min="0" placeholder="Ej: 50" />
+      </div>
+      <div class="btn-row">
+        <button id="btnGuardar">Guardar</button>
+        <button id="btnCancelar" class="secondary">Cancelar</button>
+      </div>
+      <div id="status" class="status"></div>
+    </aside>
+
+    <!-- Columna principal: catálogo -->
+    <main class="card">
+      <div class="toolbar">
+        <h2>Catálogo de productos</h2>
+        <button id="btnCargar" class="ghost">&#8635; Recargar</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyProductos">
+            <!-- Aquí se insertan filas dinamicamente -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    AquaExpress &middot; Frontend (NGINX) + Backend (Express) + MySQL en contenedores Docker
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

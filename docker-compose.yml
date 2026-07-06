@@ -1,0 +1,48 @@
+# Levanta toda la infraestructura de AquaExpress en local:
+#   frontend (NGINX)  ->  backend (Express)  ->  db (MySQL 8)
+# Uso:
+#   docker compose up --build
+#   Frontend: http://localhost:8080
+services:
+  aguas-db:
+    build: ./db
+    container_name: aguas-db
+    environment:
+      MYSQL_ROOT_PASSWORD: admin123
+      MYSQL_DATABASE: tienda_aguas
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-padmin123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  aguas-backend:
+    build: ./backend
+    container_name: aguas-backend
+    environment:
+      DB_HOST: aguas-db
+      DB_USER: root
+      DB_PASSWORD: admin123
+      DB_NAME: tienda_aguas
+      DB_PORT: "3306"
+      PORT: "3001"
+    ports:
+      - "3001:3001"
+    depends_on:
+      aguas-db:
+        condition: service_healthy
+
+  aguas-frontend:
+    build: ./frontend
+    container_name: aguas-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - aguas-backend
+
+volumes:
+  db_data:
