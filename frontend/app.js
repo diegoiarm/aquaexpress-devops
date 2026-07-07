@@ -14,9 +14,11 @@ let editandoId = null;
 
 const tbody = document.getElementById("tbodyProductos");
 const btnCargar = document.getElementById("btnCargar");
+const btnNuevo = document.getElementById("btnNuevo");
 const btnGuardar = document.getElementById("btnGuardar");
 const btnCancelar = document.getElementById("btnCancelar");
 const formTitle = document.getElementById("formTitle");
+const formCard = document.getElementById("formCard");
 const statusDiv = document.getElementById("status");
 
 const inputNombre = document.getElementById("nombre");
@@ -177,6 +179,12 @@ async function eliminarProducto(id) {
 
 // Eventos
 btnCargar.addEventListener("click", cargarProductos);
+btnNuevo.addEventListener("click", () => {
+  limpiarFormulario();
+  setStatus("Listo para agregar un nuevo producto.", "ok");
+  formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+  inputNombre.focus();
+});
 btnGuardar.addEventListener("click", guardarProducto);
 btnCancelar.addEventListener("click", () => {
   limpiarFormulario();

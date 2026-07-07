@@ -136,8 +136,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
     }
+    .toolbar-actions { display: flex; gap: 10px; }
 
     /* Tabla estilo tarjeta */
     table {
@@ -204,7 +207,7 @@
 
   <div class="layout">
     <!-- Columna lateral: formulario -->
-    <aside class="card">
+    <aside class="card" id="formCard">
       <h2 id="formTitle">Nuevo producto</h2>
       <div class="field">
         <label for="nombre">Nombre</label>
@@ -233,7 +236,10 @@
     <main class="card">
       <div class="toolbar">
         <h2>Catálogo de productos</h2>
-        <button id="btnCargar" class="ghost">&#8635; Recargar</button>
+        <div class="toolbar-actions">
+          <button id="btnNuevo">&#43; Agregar producto</button>
+          <button id="btnCargar" class="ghost">&#8635; Recargar</button>
+        </div>
       </div>
       <div style="overflow-x:auto;">
         <table>
